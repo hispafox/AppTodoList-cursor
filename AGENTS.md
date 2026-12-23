@@ -68,6 +68,7 @@ dotnet ef database update
 
 | Skill | Cuándo usarlo |
 |---|---|
+| `commit-message` | Generar el mensaje de commit |
 
 ## Agentes disponibles
 
