@@ -76,11 +76,40 @@ namespace AppTodoList.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("UsuarioAsignadoId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PlantillaId");
 
+                    b.HasIndex("UsuarioAsignadoId");
+
                     b.ToTable("TodoItems");
+                });
+
+            modelBuilder.Entity("AppTodoList.Models.UsuarioAsignado", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("UsuariosAsignados");
                 });
 
             modelBuilder.Entity("AppTodoList.Models.TodoItem", b =>
@@ -90,7 +119,14 @@ namespace AppTodoList.Migrations
                         .HasForeignKey("PlantillaId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("AppTodoList.Models.UsuarioAsignado", "UsuarioAsignado")
+                        .WithMany()
+                        .HasForeignKey("UsuarioAsignadoId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Plantilla");
+
+                    b.Navigation("UsuarioAsignado");
                 });
 #pragma warning restore 612, 618
         }
