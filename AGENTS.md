@@ -69,6 +69,7 @@ dotnet ef database update
 | Skill | Cuándo usarlo |
 |---|---|
 | `commit-message` | Generar el mensaje de commit |
+| `diseno-analisis` | Crear o regenerar `docs/analisis-diseño.md` |
 
 ## Agentes disponibles
 
