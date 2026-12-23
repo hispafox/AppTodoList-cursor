@@ -90,6 +90,7 @@ dotnet ef database update
 | `desarrollador-apptodolist` | Implementar un plan de `docs/plan-*.md` ejecutando los skills de su sección 10 en orden, y compilar con `dotnet build` al terminar. Es el único que construye. |
 | `verificador-apptodolist` | Comprobar que una implementación cumple los criterios de aceptación (§9) de un plan de `docs/plan-*.md`: compila, migraciones correctas, capas según el plan. Emite veredicto binario APROBADO/REVISAR. No edita nada (`readonly: true`). |
 | `auditor-calidad` | Auditar toda la aplicación (o una capa) SIN un plan de referencia, en modo abogado del diablo: code smells, deuda técnica, async/await, EF Core, seguridad OWASP. Emite veredicto graduado APROBADO/OBSERVACIONES/RECHAZADO con puntuación en `docs/auditoria-<fecha>.md`. Fuera del ciclo (se invoca a demanda). Escribe solo su informe (lo dice su texto). |
+| `orquestador-apptodolist` | Implementar una feature de principio a fin con una sola orden: invoca en cadena a `planificador-apptodolist`, `desarrollador-apptodolist` y `verificador-apptodolist` (bucle de verificación máx. 3 iteraciones), y hace el commit + push a la rama principal solo si el veredicto es APROBADO. No implementa código, y solo llama a esos tres agentes (lo dice su texto). |
 
 ---
 
