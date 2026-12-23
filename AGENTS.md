@@ -88,6 +88,7 @@ dotnet ef database update
 | `prompt-engineer` | Construir, mejorar u optimizar un prompt antes de pedirle una tarea a Grok Build: detecta los cuatro pilares (Rol, Contexto, Tarea, Formato) y pregunta hasta completarlos. No toca código (`readonly: true`). |
 | `planificador-apptodolist` | Analizar una petición y producir un plan de implementación completo en `docs/plan-<slug>.md` (modelo, DTOs, endpoints, lógica, capas afectadas, tests, criterios de aceptación, skills a invocar). Solo lee y escribe en `docs/` (lo dice su texto). |
 | `desarrollador-apptodolist` | Implementar un plan de `docs/plan-*.md` ejecutando los skills de su sección 10 en orden, y compilar con `dotnet build` al terminar. Es el único que construye. |
+| `verificador-apptodolist` | Comprobar que una implementación cumple los criterios de aceptación (§9) de un plan de `docs/plan-*.md`: compila, migraciones correctas, capas según el plan. Emite veredicto binario APROBADO/REVISAR. No edita nada (`readonly: true`). |
 
 ---
 
