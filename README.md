@@ -10,6 +10,12 @@ Tu trabajo no se hace aquí. Tú construyes en **tu propia carpeta**, desde cero
 git clone https://github.com/hispafox/AppTodoList-cursor.git
 ```
 
+## Los laboratorios
+
+Los 33 laboratorios guiados están en [`labs/`](labs/README.md), en la rama `main`. Van en orden, y cada uno te dice qué pedirle al agente, qué tiene que salir y con qué rama compararlo.
+
+Si cambias de rama, la carpeta `labs/` no se ve hasta que vuelves a `main`. Por eso lo más cómodo es leerlos aquí, en GitHub.
+
 ## Una rama por laboratorio
 
 Cada rama deja el proyecto tal como queda al terminar ese laboratorio.
