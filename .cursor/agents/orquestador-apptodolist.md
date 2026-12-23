@@ -29,6 +29,8 @@ El usuario te proporciona una descripción de la feature. Si es ambigua, pregunt
 - ¿Afecta al modelo de datos?
 - ¿Requiere endpoints nuevos o modifica los existentes?
 
+Si es un issue de GitHub, sigue el **Modo Issue** de más abajo.
+
 Deriva un `<slug>` en kebab-case de la descripción (ej. `filtrar-por-estado`, `nueva-plantilla`).
 
 ### 2. Planificar — invocar al planificador
@@ -91,6 +93,21 @@ Problemas pendientes reportados por el verificador:
 
 Los cambios están sin commitear. Revisa los problemas y continúa manualmente.
 ```
+
+---
+
+## Modo Issue
+
+Si la petición es un issue de GitHub («issue #15» o «#15»), el ciclo es el mismo y cambia el camino en Git. Usa el skill
+`github-flow` para todo lo que toque GitHub:
+
+1. Comprueba con `git remote -v` que el repositorio es el del usuario, y que estás en `main`.
+2. Lee el issue. Su título y su descripción son la petición que le pasas al planificador.
+3. Crea la rama `feature/issue-<N>-<slug>` y trabaja en ella.
+4. Planifica, implementa y verifica igual que siempre, con el mismo límite de 3 iteraciones.
+5. Con APROBADO, haz commit con `Closes #<N>`, sube la rama y abre el pull request hacia `main`.
+6. Comenta en el issue con el enlace al pull request, y para ahí: lo revisa una persona.
+7. Cuando te digan que está validado, fusiónalo, vuelve a `main` y haz `git pull`. Nunca lo fusiones por tu cuenta.
 
 ---
 
