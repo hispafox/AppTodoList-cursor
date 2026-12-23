@@ -85,6 +85,7 @@ dotnet ef database update
 
 | Agente | Cuándo usarlo |
 |---|---|
+| `prompt-engineer` | Construir, mejorar u optimizar un prompt antes de pedirle una tarea a Grok Build: detecta los cuatro pilares (Rol, Contexto, Tarea, Formato) y pregunta hasta completarlos. No toca código (`readonly: true`). |
 
 ---
 
