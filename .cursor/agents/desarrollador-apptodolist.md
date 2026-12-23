@@ -190,7 +190,7 @@ Al finalizar, debes entregar:
 Implementación completada según {ruta-plan}.
 ```
 
-**NO:** implementes tests (eso es responsabilidad del agente `dotnet-tester`), ni ejecutes la aplicación (`dotnet run`), ni modifiques documentación fuera del código.
+**NO:** implementes tests (van en otro encargo), ni ejecutes la aplicación (`dotnet run`), ni modifiques documentación fuera del código.
 
 ---
 
