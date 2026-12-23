@@ -52,8 +52,8 @@
 
 ### 🔴 [CRÍTICO] — Corrección — Violación de integridad referencial
 **Fichero:** `LogicaNegocio/TodoLogica.cs` (métodos `CrearAsync` y `ActualizarAsync`)  
-**Descripción:** Los métodos `CrearAsync` y `ActualizarAsync` validan la existencia de `UsuarioAsignadoId` pero **NO validan `CategoriaId`**. Un cliente puede enviar un `CategoriaId` inexistente y la tarea se creará/actualizará, pero al intentar cargar la relación con `.Include(t => t.Categoria)` se obtendrá `null`, generando inconsistencias.  
-**Riesgo:** Datos huérfanos en la base de datos. Violación de integridad referencial lógica (la FK en DB lo permite porque es nullable con SetNull, pero la lógica de negocio debería validar antes de asignar).  
+**Descripción:** Los métodos `CrearAsync` y `ActualizarAsync` validan la existencia de `UsuarioAsignadoId` pero **NO validan `CategoriaId`**. Si un cliente crea una tarea con un `CategoriaId` inexistente, la base de datos la rechaza por la clave ajena (`FOREIGN KEY constraint failed`) y la API devuelve un 500.  
+**Riesgo:** El cliente recibe un error interno que no dice qué dato está mal. La integridad depende solo de la base de datos, y la lógica de negocio debería validarlo antes de guardar.  
 **Acción requerida:** Añadir validación en `TodoLogica.CrearAsync` y `ActualizarAsync`:
 ```csharp
 if (entidad.CategoriaId.HasValue &&
