@@ -17,6 +17,27 @@ namespace AppTodoList.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
 
+            modelBuilder.Entity("AppTodoList.Models.Categoria", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categorias");
+                });
+
             modelBuilder.Entity("AppTodoList.Models.PlantillaTarea", b =>
                 {
                     b.Property<int>("Id")
@@ -45,6 +66,9 @@ namespace AppTodoList.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CategoriaId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedAt")
@@ -81,6 +105,8 @@ namespace AppTodoList.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoriaId");
+
                     b.HasIndex("PlantillaId");
 
                     b.HasIndex("UsuarioAsignadoId");
@@ -114,6 +140,11 @@ namespace AppTodoList.Migrations
 
             modelBuilder.Entity("AppTodoList.Models.TodoItem", b =>
                 {
+                    b.HasOne("AppTodoList.Models.Categoria", "Categoria")
+                        .WithMany("Tareas")
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("AppTodoList.Models.PlantillaTarea", "Plantilla")
                         .WithMany()
                         .HasForeignKey("PlantillaId")
@@ -124,9 +155,16 @@ namespace AppTodoList.Migrations
                         .HasForeignKey("UsuarioAsignadoId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.Navigation("Categoria");
+
                     b.Navigation("Plantilla");
 
                     b.Navigation("UsuarioAsignado");
+                });
+
+            modelBuilder.Entity("AppTodoList.Models.Categoria", b =>
+                {
+                    b.Navigation("Tareas");
                 });
 #pragma warning restore 612, 618
         }
